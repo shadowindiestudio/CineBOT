@@ -1,84 +1,66 @@
 # CINEBOT
 
-CINEBOT is an independent Discord bot for discovering movies and screen content directly inside Discord.
+CINEBOT is an independent Discord bot for discovering movies and TV series directly inside Discord.
 
-> **Current Stage:** Foundation Milestone (Phase 2)  
-> CINEBOT connects to Discord and responds to `/help` and `/about`. Movie search, movie cards, web resource DMs, and caching will be added in later stages.
+> **Current Stage:** Phase 3A — Movie & TV Discovery  
+> CINEBOT connects to Discord and supports `/search`, `/help`, and `/about`. Categorized web resource DMs, search history, caching, and server administration will be added in later phases.
 
 ---
 
 ## Project Files
 
-- `bot.py` — Starts the bot, loads commands, syncs slash commands, and handles errors and shutdown cleanly.
-- `config.py` — Reads environment variables safely and prevents secrets from appearing in logs.
-- `cogs/core.py` — Defines the `/help` and `/about` slash commands.
-- `requirements.txt` — Lists the Python packages needed to run CINEBOT (`discord.py` and `python-dotenv`).
-- `.env.example` — Shows the environment variable names without any real secrets.
-- `.gitignore` — Prevents `.env`, local cache files, and Python temporary files from being uploaded to GitHub.
-- `tests/test_bot_foundation.py` — Automated checks for configuration, secret redaction, and bot structure.
+- `bot.py` — Main entry point: starts the bot, loads extensions, syncs slash commands, and handles errors and shutdown.
+- `config.py` — Loads environment variables safely (`DISCORD_BOT_TOKEN`, `TMDB_API_READ_ACCESS_TOKEN`, `DISCORD_GUILD_ID`, `LOG_LEVEL`) and masks secrets in logs.
+- `cogs/core.py` — Defines `/help` and `/about`.
+- `cogs/search.py` — Defines `/search`, ranked 3-card result pages, pagination buttons, and detailed movie/TV selection views.
+- `services/tmdb.py` — Calls the TMDB API, parses movie/TV metadata, and ranks results using deterministic Python matching.
+- `requirements.txt` — Lists Python packages (`discord.py`, `aiohttp`, `python-dotenv`).
+- `.env.example` — Environment variable template with safe placeholders only.
+- `.gitignore` — Keeps `.env`, local `.db`/`.sqlite` files, and Python cache files out of GitHub.
+- `tests/` — Automated unit and structural tests (using mocked TMDB responses; no live keys needed).
 
 ---
 
-## Mobile-Friendly Setup Guide (No Laptop Required)
+## Deploying & Updating on Bot-Hosting.net (Android Phone Guide)
 
-You can set up and test CINEBOT using your Android phone's web browser (Chrome or Firefox).
+### Step 1: Get Your TMDB API Read Access Token
 
-### Step 1: Create Your Bot in Discord
+1. Sign in or create a free account at [themoviedb.org](https://www.themoviedb.org/) using your phone's browser.
+2. Open your **Account Settings** -> **API** and request/view your API credentials.
+3. Copy the **API Read Access Token** (the long token used for Bearer authentication — *not* the short API Key).
+4. Keep this token private. Never paste it into chat, code files, or GitHub.
 
-1. Open [Discord Developer Portal](https://discord.com/developers/applications) in your mobile browser.
-2. Tap **New Application**, name it **CINEBOT**, accept the terms, and tap **Create**.
-3. Open the menu and tap **Bot**.
-4. Tap **Reset Token** (or **View Token**) and copy the **Bot Token** somewhere safe temporarily (like a private password manager).
-   - **Important:** Never paste this token into GitHub, Discord chat, or code files.
-   - If you ever accidentally share it, tap **Reset Token** immediately to invalidate the old one.
-5. On the **Bot** page, leave Privileged Gateway Intents turned **off** for now (CINEBOT only needs default permissions for `/help` and `/about`).
+### Step 2: Update Your GitHub Repository
 
-### Step 2: Invite CINEBOT to a Test Server
+1. Upload/push the updated repository files (`bot.py`, `config.py`, `requirements.txt`, `cogs/`, `services/`, `tests/`, `.env.example`, `README.md`) to your GitHub repo.
+2. Double-check that no `.env` file or real tokens exist in GitHub.
 
-1. In the Developer Portal, open **OAuth2** -> **URL Generator**.
-2. Under **Scopes**, check:
-   - `bot`
-   - `applications.commands`
-3. Under **Bot Permissions**, check:
-   - `Send Messages`
-   - `Embed Links`
-4. Copy the generated URL at the bottom, open it in a new browser tab, pick a private test Discord server where you are an admin, and tap **Authorize**.
+### Step 3: Add the Secret in Bot-Hosting.net
 
-### Step 3: Put the Code on GitHub
-
-1. Upload these project files to a **GitHub** repository (keep `.env` out of GitHub—only `.env.example` belongs in the repo).
-2. Double-check that your real bot token is **not** in any file in the repository.
-
-### Step 4: Configure Secrets and Run in Cloud Hosting
-
-Pick any Python-capable cloud host with a web dashboard (for example, Railway, Koyeb, Render worker, or a Python VPS/host):
-
-1. Connect your GitHub repository to the cloud host.
-2. Set the install command to:
-   ```text
-   pip install -r requirements.txt
-   ```
-3. Set the start command to:
-   ```text
-   python bot.py
-   ```
-   *(Make sure it runs as a background worker/process, not a website.)*
-4. Open the host's **Environment Variables** / **Secrets** section in your phone browser and add:
-   - `DISCORD_BOT_TOKEN` = *(paste your Discord Bot Token)*
-   - `LOG_LEVEL` = `INFO` *(optional)*
-   - `DISCORD_GUILD_ID` = *(optional: your test Discord server's numeric ID for instant slash-command updates while testing)*
-5. Start/deploy the service and open the **Logs** tab.
+1. Open your server dashboard on **Bot-Hosting.net** in your mobile browser.
+2. Keep your existing `DISCORD_BOT_TOKEN` unchanged.
+3. Open the **Environment** (or **Variables / Secrets**) section and add:
+   - `TMDB_API_READ_ACCESS_TOKEN` = *(paste your TMDB API Read Access Token)*
+4. Ensure your startup configuration still uses:
+   - Install packages from `requirements.txt` (`discord.py`, `aiohttp`, `python-dotenv`)
+   - Main/entry file: `bot.py`
+5. Pull/sync the updated files from GitHub and **Restart** your bot on Bot-Hosting.net.
 
 ---
 
 ## How to Test
 
-1. In your cloud host's **Logs** tab, look for messages like:
-   - `Starting CINEBOT (log level: INFO)...`
+1. Check your Bot-Hosting.net console logs for:
+   - `TMDB integration: configured.`
    - `Loaded extension: cogs.core`
-   - `Synced 2 slash command(s)...`
+   - `Loaded extension: cogs.search`
+   - `Synced 3 slash command(s)...: /help, /about, /search`
    - `CINEBOT is online as ...`
-2. Open the Discord app on your phone and go to your test server.
-3. Type `/help` and send it. You should see an embed explaining what CINEBOT does now and what is planned next.
-4. Type `/about` and send it. You should see an embed describing CINEBOT and its independent-project disclaimer.
-   - *Note:* If you left `DISCORD_GUILD_ID` blank, global slash commands can take up to 1 hour to appear across Discord. Setting `DISCORD_GUILD_ID` to your test server ID makes them appear right away.
+2. In your Discord server:
+   - Run `/help` and verify it lists `/search`, `/help`, and `/about`.
+   - Run `/about` and verify the independent-project disclaimer and TMDB attribution appear.
+   - Run `/search query: Interstellar`:
+     - Verify up to 3 movie/TV cards appear with posters, year, type, genre, director/creator, runtime, and rating.
+     - Tap **Next ▶** and **◀ Previous** to move between pages.
+     - Tap a **Select** button to open the full detail embed (with overview and main cast) while the original search cards stay usable.
+     - Have another server member try tapping your buttons and verify CINEBOT politely asks them to start their own `/search`.

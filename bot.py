@@ -17,7 +17,7 @@ except ImportError:  # pragma: no cover - optional if env vars are provided dire
 
 from config import BotConfig, ConfigurationError, SecretRedactingFilter, load_config
 
-INITIAL_EXTENSIONS: tuple[str, ...] = ("cogs.core",)
+INITIAL_EXTENSIONS: tuple[str, ...] = ("cogs.core", "cogs.search")
 
 logger = logging.getLogger("cinebot")
 
@@ -177,8 +177,20 @@ def main() -> int:
         print(f"Configuration error: {exc}", file=sys.stderr)
         return 1
 
-    configure_logging(config.log_level, secrets=[config.discord_bot_token])
+    secrets = [
+        secret
+        for secret in (config.discord_bot_token, config.tmdb_read_access_token)
+        if secret
+    ]
+    configure_logging(config.log_level, secrets=secrets)
     logger.info("Starting CINEBOT (log level: %s)...", config.log_level_name)
+    if config.tmdb_read_access_token:
+        logger.info("TMDB integration: configured.")
+    else:
+        logger.warning(
+            "TMDB integration: TMDB_API_READ_ACCESS_TOKEN is not set. "
+            "Bot will start normally, and /search will prompt for configuration."
+        )
 
     try:
         return asyncio.run(run_bot(config))

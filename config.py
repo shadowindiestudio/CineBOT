@@ -11,6 +11,9 @@ PLACEHOLDER_TOKENS = {
     "your_discord_bot_token_here",
     "your_bot_token_here",
     "my_discord_bot_token",
+    "your_tmdb_read_access_token_here",
+    "your_tmdb_api_read_access_token_here",
+    "my_tmdb_read_access_token",
     "replace_me",
     "changeme",
     "token",
@@ -35,6 +38,7 @@ class BotConfig:
 
     discord_bot_token: str
     discord_guild_id: int | None = None
+    tmdb_read_access_token: str | None = None
     log_level_name: str = "INFO"
     log_level: int = logging.INFO
 
@@ -75,6 +79,11 @@ def load_config(environ: Mapping[str, str] | None = None) -> BotConfig:
             )
         guild_id = int(raw_guild_id)
 
+    raw_tmdb_token = _strip_matching_quotes(env.get("TMDB_API_READ_ACCESS_TOKEN", ""))
+    tmdb_token: str | None = None
+    if raw_tmdb_token and raw_tmdb_token.lower() not in PLACEHOLDER_TOKENS:
+        tmdb_token = raw_tmdb_token
+
     raw_log_level = _strip_matching_quotes(env.get("LOG_LEVEL", "INFO")).upper() or "INFO"
     if raw_log_level not in VALID_LOG_LEVELS:
         valid_names = ", ".join(VALID_LOG_LEVELS)
@@ -85,6 +94,7 @@ def load_config(environ: Mapping[str, str] | None = None) -> BotConfig:
     return BotConfig(
         discord_bot_token=token,
         discord_guild_id=guild_id,
+        tmdb_read_access_token=tmdb_token,
         log_level_name=raw_log_level,
         log_level=VALID_LOG_LEVELS[raw_log_level],
     )

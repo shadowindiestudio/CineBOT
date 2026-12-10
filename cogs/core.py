@@ -12,31 +12,40 @@ def build_help_embed() -> discord.Embed:
     embed = discord.Embed(
         title="CINEBOT Help",
         description=(
-            "CINEBOT is a Discord-based movie discovery bot designed to help you "
-            "search for movies and series, pick the right title, and open organized "
-            "information and external web links right inside Discord."
+            "CINEBOT is a Discord-based movie and TV discovery bot. Search by title, "
+            "browse ranked matches, and open full details directly inside Discord."
         ),
         color=discord.Color.blurple(),
     )
     embed.add_field(
         name="Currently Available Commands",
         value=(
-            "- `/help` — Show what CINEBOT does, what works today, and what is planned.\n"
+            "- `/search query:` — Search TMDB for movies and TV series (optional `content_type` and `year` filters).\n"
+            "- `/help` — Show available commands, how search works, and what is planned next.\n"
             "- `/about` — View project information and the independent-project disclaimer."
         ),
         inline=False,
     )
     embed.add_field(
-        name="Planned Movie Discovery Features (Coming Next)",
+        name="How `/search` Works",
         value=(
-            "- **Title search & matching** — Search by movie or series title, view the top 3 matches, and browse more pages.\n"
-            "- **Movie cards & details** — Poster, release year, genre, director, runtime, summary, cast, and ratings.\n"
-            "- **Web resource buttons** — Fresh DMs with links for trailers, reviews, explanations, streaming, soundtracks, and more.\n"
-            "- **Server settings & history** — Per-server preferences, caching, and user search history."
+            "1. Run `/search query: Interstellar` (you can include a year or pick a type filter).\n"
+            "2. CINEBOT ranks movies and TV series and shows **3 results per page**.\n"
+            "3. Use **◀ Previous** and **Next ▶** to browse more pages.\n"
+            "4. Tap a **Select** button to view the full overview, cast, director/creator, runtime, and rating."
         ),
         inline=False,
     )
-    embed.set_footer(text="CINEBOT Foundation Milestone • Movie search is not active yet.")
+    embed.add_field(
+        name="Planned Features (Not Yet Implemented)",
+        value=(
+            "- **Categorized web resources via DM** — Trailers, reviews, analysis, streaming, soundtracks, and related titles.\n"
+            "- **History & caching** — User search history and faster cached lookups.\n"
+            "- **Server administration** — Per-server settings and permission controls."
+        ),
+        inline=False,
+    )
+    embed.set_footer(text="CINEBOT Phase 3A • Movie & TV discovery powered by TMDB.")
     return embed
 
 
@@ -46,26 +55,29 @@ def build_about_embed() -> discord.Embed:
         title="About CINEBOT",
         description=(
             "CINEBOT is a personal, independent Discord bot focused on simple, "
-            "reliable movie and screen-content discovery directly inside Discord."
+            "reliable movie and TV series discovery directly inside Discord."
         ),
         color=discord.Color.dark_teal(),
     )
     embed.add_field(
-        name="Technology",
-        value="Built in Python using `discord.py` with Discord slash commands and embeds.",
+        name="Technology & Metadata",
+        value=(
+            "Built in Python using `discord.py`. Movie and TV metadata and poster "
+            "images are provided by the TMDB API."
+        ),
         inline=False,
     )
     embed.add_field(
         name="Independent Project Disclaimer",
         value=(
             "CINEBOT is an independent personal side project, not a commercial product "
-            "or official service. It is not affiliated with Discord, TMDB, or any film "
-            "studio or streaming platform. CINEBOT does not host third-party media and "
-            "only points to external sources when web resources are added."
+            "or official service. It uses the TMDB API but is not endorsed or certified "
+            "by TMDB, and is not affiliated with Discord or any studio or streaming service. "
+            "CINEBOT does not host third-party media."
         ),
         inline=False,
     )
-    embed.set_footer(text="Thank you for testing CINEBOT.")
+    embed.set_footer(text="Thank you for using CINEBOT.")
     return embed
 
 
