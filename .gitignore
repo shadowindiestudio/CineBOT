@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local database / future cache files
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Template / build artifacts
+node_modules/
+build/
+dist/
+coverage/

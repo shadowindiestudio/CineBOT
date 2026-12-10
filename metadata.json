@@ -1,0 +1,6 @@
+{
+  "name": "CINEBOT",
+  "description": "An independent Discord-based movie discovery bot built with Python and discord.py.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
