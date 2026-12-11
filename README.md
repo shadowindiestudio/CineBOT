@@ -2,22 +2,23 @@
 
 CINEBOT is an independent Discord bot for discovering movies and TV series directly inside Discord.
 
-> **Current Stage:** Phase 3A — Movie & TV Discovery  
-> CINEBOT connects to Discord and supports `/search`, `/help`, and `/about`. Categorized web resource DMs, search history, caching, and server administration will be added in later phases.
+> **Current Stage:** Phase 3B — CINEBOT Web Finder Foundation  
+> CINEBOT connects to Discord and supports `/search`, `/help`, and `/about`. Phase 3B adds the independent **Web Finder** discovery, crawling, SQLite FTS5 indexing, and search foundation under `services/web_finder/` (disabled by default until sources are reviewed and storage is configured).
 
 ---
 
 ## Project Files
 
 - `bot.py` — Main entry point: starts the bot, loads extensions, syncs slash commands, and handles errors and shutdown.
-- `config.py` — Loads environment variables safely (`DISCORD_BOT_TOKEN`, `TMDB_API_READ_ACCESS_TOKEN`, `DISCORD_GUILD_ID`, `LOG_LEVEL`) and masks secrets in logs.
+- `config.py` — Loads environment variables safely (`DISCORD_BOT_TOKEN`, `TMDB_API_READ_ACCESS_TOKEN`, `DISCORD_GUILD_ID`, `LOG_LEVEL`, optional Web Finder settings) and masks secrets in logs.
 - `cogs/core.py` — Defines `/help` and `/about`.
 - `cogs/search.py` — Defines `/search`, ranked 3-card result pages, pagination buttons, and detailed movie/TV selection views.
 - `services/tmdb.py` — Calls the TMDB API, parses movie/TV metadata, and ranks results using deterministic Python matching.
+- `services/web_finder/` — Independent Web Finder foundation (`categories.py`, `sources.py`, `security.py`, `discovery.py`, `crawler.py`, `indexer.py`, `search.py`, `runner.py`).
 - `requirements.txt` — Lists Python packages (`discord.py`, `aiohttp`, `python-dotenv`).
 - `.env.example` — Environment variable template with safe placeholders only.
 - `.gitignore` — Keeps `.env`, local `.db`/`.sqlite` files, and Python cache files out of GitHub.
-- `tests/` — Automated unit and structural tests (using mocked TMDB responses; no live keys needed).
+- `tests/` — Automated unit and structural tests (using mocked network/API responses; no live keys needed).
 
 ---
 
